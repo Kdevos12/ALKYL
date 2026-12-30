@@ -1,14 +1,26 @@
 {
-  "pubmed": {
-    "command": "uvx",
-    "args": ["mcp-server-pubmed"]
-  },
-  "chembl": {
-    "command": "uvx",
-    "args": ["chembl-mcp-server"]
-  },
-  "arxiv": {
-    "command": "uvx",
-    "args": ["arxiv-mcp-server"]
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "alkyl": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${PLUGIN_ROOT}/bin/alkyl-mcp.py"],
+      "env": { "ALKYL_HOME": "${PLUGIN_ROOT}" }
+    },
+    "pubmed": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-server-pubmed"]
+    },
+    "chembl": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["chembl-mcp-server"]
+    },
+    "arxiv": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["arxiv-mcp-server"]
+    }
   }
 }

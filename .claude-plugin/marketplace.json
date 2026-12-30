@@ -1,0 +1,23 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "alkyl",
+  "owner": {
+    "name": "Kyllian de Vos",
+    "url": "https://github.com/Kdevos12"
+  },
+  "metadata": {
+    "description": "Computational chemistry for agents: a verification kernel plus domain skills",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "alkyl",
+      "source": "./",
+      "description": "Verification kernel and 29 skills for computational chemistry and drug discovery",
+      "version": "0.2.0",
+      "author": { "name": "Kyllian de Vos" },
+      "license": "MIT",
+      "keywords": ["chemistry", "cheminformatics", "drug-discovery", "verification"]
+    }
+  ]
+}

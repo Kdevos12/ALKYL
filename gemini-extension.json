@@ -1,0 +1,12 @@
+{
+  "name": "alkyl",
+  "version": "0.2.0",
+  "description": "Verification kernel and skills for computational chemistry",
+  "contextFileName": "AGENTS.md",
+  "mcpServers": {
+    "alkyl": {
+      "command": "python3",
+      "args": ["${extensionPath}${/}bin${/}alkyl-mcp.py"]
+    }
+  }
+}

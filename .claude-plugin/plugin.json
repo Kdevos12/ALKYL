@@ -1,9 +1,10 @@
 {
   "name": "alkyl",
-  "version": "1.0.0",
-  "description": "Computational chemistry and drug discovery plugin for Claude Code — RDKit, docking, MD, QM, FEP, generative design, and 23 domain skills",
-  "author": {
-    "name": "Kyllian de Vos"
-  },
-  "license": "MIT"
+  "version": "0.2.0",
+  "description": "Verification kernel and 29 skills for computational chemistry and drug discovery: RDKit, docking, MD, QM, FEP, generative design, plus a replayable claim ledger",
+  "author": { "name": "Kyllian de Vos" },
+  "homepage": "https://github.com/Kdevos12/ALKYL",
+  "repository": "https://github.com/Kdevos12/ALKYL",
+  "license": "MIT",
+  "keywords": ["chemistry", "cheminformatics", "drug-discovery", "verification"]
 }

@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # This repository's default branch is master. `main` is listed too so that
+    # renaming the default branch cannot silently stop CI from running on it.
+    branches: [master, main]
   pull_request:
   workflow_dispatch:
 

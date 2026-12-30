@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "alkyl",
+  "displayName": "ALKYL",
+  "version": "0.2.0",
+  "description": "A verification kernel and 29 skills that give chemistry agents checkable ground: conservation laws, dimensional coherence, named relations and a replayable session ledger.",
+  "author": { "name": "Kyllian de Vos", "url": "https://github.com/Kdevos12" },
+  "homepage": "https://github.com/Kdevos12/ALKYL",
+  "repository": "https://github.com/Kdevos12/ALKYL",
+  "license": "MIT",
+  "keywords": [
+    "chemistry", "cheminformatics", "computational-chemistry",
+    "drug-discovery", "verification", "rdkit", "molecular-dynamics",
+    "quantum-chemistry", "docking", "free-energy"
+  ]
+}

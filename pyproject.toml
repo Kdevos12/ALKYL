@@ -1,19 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "alkyl"
-version = "1.0.0"
-description = "Computational chemistry plugin for Claude Code"
+version = "0.2.0"
+description = "A verification kernel and skill set that gives chemistry agents checkable ground"
+readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [
-    "rdkit>=2023.9.1",
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kyllian de Vos" }]
+keywords = ["chemistry", "cheminformatics", "agents", "agent-skills",
+            "verification", "mcp", "drug-discovery", "rdkit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
 ]
+dependencies = []
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=7.0",
-]
+chem = ["rdkit>=2023.9.1"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7.0", "pyyaml>=6.0", "rdkit>=2023.9.1"]
+all = ["rdkit>=2023.9.1", "mcp>=1.2"]
+
+[project.scripts]
+alkyl = "alkyl.cli:main"
+alkyl-mcp = "alkyl.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Kdevos12/ALKYL"
+Repository = "https://github.com/Kdevos12/ALKYL"
+Issues = "https://github.com/Kdevos12/ALKYL/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alkyl = ["tools/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "network: marks tests that require network access (deselect with '-m not network')",
+    "rdkit: needs RDKit installed",
+    "network: needs network access",
 ]

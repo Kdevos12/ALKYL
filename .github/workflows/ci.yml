@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kernel-without-rdkit:
+    # The kernel must work on a bare Python: that is what makes it portable.
+    name: kernel alone (no RDKit)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e . pytest pyyaml
+      - name: no required dependency
+        run: python -c "import alkyl; print(alkyl.__version__)"
+      - run: pytest -m "not rdkit" -q
+
+  full:
+    name: everything (RDKit + MCP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" mcp
+      - run: pytest -q
+      - name: the MCP server answers a handshake
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            | timeout 30 python bin/alkyl-mcp.py | head -c 200
+      - name: a session verifies end to end
+        run: |
+          alkyl session start --topic ci --ledger /tmp/ci.jsonl
+          alkyl balance "CH4 + 2 O2 -> CO2 + 2 H2O" --ledger /tmp/ci.jsonl
+          alkyl mass C9H8O4 --expect "180.16 g/mol" --ledger /tmp/ci.jsonl
+          alkyl verify /tmp/ci.jsonl --markdown
+
+  skills:
+    name: Agent Skills specification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest pyyaml
+      - run: pytest tests/test_skills.py tests/test_manifests.py tests/test_docs.py -q
+      - name: reference validator (advisory)
+        continue-on-error: true
+        run: |
+          pipx install skills-ref || pip install skills-ref || exit 0
+          for skill in skills/*/; do skills-ref validate "$skill" || exit 1; done

@@ -27,7 +27,7 @@ any agent that reads the open standards rather than in one client only.
 - **Cross-agent packaging**: root `plugin.json` (Agent Plugins 1.1.0),
   `mcp.json`, `.claude-plugin/marketplace.json`, `gemini-extension.json`,
   `AGENTS.md` with `CLAUDE.md` and `GEMINI.md` as pointers.
-- **318 tests** and CI across Python 3.9, 3.11 and 3.13, including a run with
+- **393 tests** and CI across Python 3.9, 3.11 and 3.13, including a run with
   no RDKit, an MCP handshake, and an end-to-end session.
 - Architecture decisions in `docs/adr/`, migration guide in
   `docs/migration-v0.2.md`.

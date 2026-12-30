@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """ALKYL — chem_highlight.py: SVG/PNG of a molecule with substructure highlighted via SMARTS."""
 
+# Builtin generics in annotations (list[str], str | None) are evaluated at
+# definition time without this, which breaks on Python 3.9.
+from __future__ import annotations
+
 import argparse
 import json
 import sys

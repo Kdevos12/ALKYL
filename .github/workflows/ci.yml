@@ -10,10 +10,20 @@ jobs:
   kernel-without-rdkit:
     # The kernel must work on a bare Python: that is what makes it portable.
     name: kernel alone (no RDKit)
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
+      # Every version reports; one old interpreter must not mask the others.
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.13"]
+        include:
+          # ubuntu-latest moved to 26.04, which ships no 3.9 build, and the
+          # floor in pyproject.toml is only a promise if something runs it.
+          - python-version: "3.9"
+            runner: ubuntu-22.04
+          - python-version: "3.11"
+            runner: ubuntu-latest
+          - python-version: "3.13"
+            runner: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

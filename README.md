@@ -184,7 +184,7 @@ point at it rather than repeating it.
 
 ```bash
 pip install -e ".[dev]"
-pytest                  # 319 tests
+pytest                  # 393 tests
 pytest -m "not rdkit"    # the kernel alone
 ```
 
